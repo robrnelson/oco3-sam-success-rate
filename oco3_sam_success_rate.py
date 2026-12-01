@@ -517,8 +517,15 @@ try:
                         annotation_font={"size": 12, "color": INK_SECONDARY},
                     )
 
+                    # Span the whole Lite-file record (same for every site, so sites are
+                    # comparable), from the first to the last month in the active stats file.
+                    # Without this, plotly pads the autorange ~6% past the data on each side.
+                    record_start = active_raw_df['Start Time'].min().to_period('M').to_timestamp()
+                    record_end = active_raw_df['Start Time'].max().to_period('M').to_timestamp(how='end')
+
                     # Month ticks with recessive hairline grid
                     fig_time.update_xaxes(
+                        range=[record_start, record_end],
                         dtick="M1",
                         tickformat="%b %Y",
                         showgrid=True,
